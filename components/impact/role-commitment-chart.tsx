@@ -2,9 +2,9 @@
 
 import { Bar } from "@/components/charts/bar";
 import { BarChart } from "@/components/charts/bar-chart";
-import { BarYAxis } from "@/components/charts/bar-y-axis";
+import { BarXAxis } from "@/components/charts/bar-x-axis";
 import { Grid } from "@/components/charts/grid";
-import { hourScaleMax, roleCommitment } from "@/content/charts";
+import { roleCommitment } from "@/content/charts";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 type RoleRow = (typeof roleCommitment.series)[number];
@@ -15,6 +15,11 @@ export function RoleCommitmentChart({
   series?: readonly RoleRow[];
 }) {
   const reducedMotion = usePrefersReducedMotion();
+  // Bklit stacked bars treat each key as a segment length. A transparent
+  // `offset` of `min` lifts the coloured span so the bar reads as a range,
+  // not a midpoint. Vertical orientation is required: horizontal stacked
+  // widths are computed as scale(value) - scale(offset), which collapses
+  // these ranges to zero or negative width.
   const data = series.map((row) => ({
     role: row.shortLabel,
     offset: row.min,
@@ -26,14 +31,13 @@ export function RoleCommitmentChart({
       <BarChart
         data={data}
         xDataKey="role"
-        orientation="horizontal"
         stacked
         aspectRatio="16 / 10"
         className="min-h-56"
-        margin={{ top: 16, right: 24, bottom: 24, left: 96 }}
+        margin={{ top: 16, right: 16, bottom: 40, left: 16 }}
         animationDuration={reducedMotion ? 0 : 1100}
       >
-        <Grid horizontal={false} vertical numTicksColumns={hourScaleMax} />
+        <Grid horizontal vertical={false} />
         <Bar
           dataKey="offset"
           fill="transparent"
@@ -47,7 +51,7 @@ export function RoleCommitmentChart({
           lineCap="butt"
           animate={!reducedMotion}
         />
-        <BarYAxis showAllLabels />
+        <BarXAxis showAllLabels />
       </BarChart>
       <ul className="space-y-4 text-sm">
         {series.map((row) => (
