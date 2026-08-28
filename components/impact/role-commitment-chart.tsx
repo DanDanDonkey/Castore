@@ -5,6 +5,7 @@ import { BarChart } from "@/components/charts/bar-chart";
 import { BarXAxis } from "@/components/charts/bar-x-axis";
 import { Grid } from "@/components/charts/grid";
 import { roleCommitment } from "@/content/charts";
+import { useMounted } from "@/lib/use-mounted";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 type RoleRow = (typeof roleCommitment.series)[number];
@@ -15,6 +16,7 @@ export function RoleCommitmentChart({
   series?: readonly RoleRow[];
 }) {
   const reducedMotion = usePrefersReducedMotion();
+  const mounted = useMounted();
   // Bklit stacked bars treat each key as a segment length. A transparent
   // `offset` of `min` lifts the coloured span so the bar reads as a range,
   // not a midpoint. Vertical orientation is required: horizontal stacked
@@ -26,8 +28,12 @@ export function RoleCommitmentChart({
     span: row.max - row.min,
   }));
 
+  if (!mounted) {
+    return <div className="min-h-56" aria-hidden />;
+  }
+
   return (
-    <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+    <div className="space-y-8">
       <BarChart
         data={data}
         xDataKey="role"
@@ -53,7 +59,7 @@ export function RoleCommitmentChart({
         />
         <BarXAxis showAllLabels />
       </BarChart>
-      <ul className="space-y-4 text-sm">
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {series.map((row) => (
           <li key={row.role}>
             <p className="font-mono text-xs text-electric">

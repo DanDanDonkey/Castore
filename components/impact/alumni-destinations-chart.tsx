@@ -5,6 +5,7 @@ import { RingChart } from "@/components/charts/ring-chart";
 import { Ring } from "@/components/charts/ring";
 import { RingCenter } from "@/components/charts/ring-center";
 import { alumniDestinations } from "@/content/charts";
+import { useMounted } from "@/lib/use-mounted";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 type RingItem = (typeof alumniDestinations.rings)[number];
@@ -15,6 +16,7 @@ export function AlumniDestinationsChart({
   rings?: readonly RingItem[];
 }) {
   const reducedMotion = usePrefersReducedMotion();
+  const mounted = useMounted();
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const noteId = useId();
   const hovered = hoveredIndex === null ? null : rings[hoveredIndex];
@@ -24,6 +26,10 @@ export function AlumniDestinationsChart({
     maxValue: ring.maxValue,
     color: ring.color,
   }));
+
+  if (!mounted) {
+    return <div className="min-h-[280px]" aria-hidden />;
+  }
 
   return (
     <div className="grid items-center gap-8 md:grid-cols-[minmax(0,280px)_1fr]">

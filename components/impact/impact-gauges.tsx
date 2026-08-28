@@ -2,6 +2,7 @@
 
 import { Gauge } from "@/components/charts/gauge";
 import { gauges } from "@/content/charts";
+import { useMounted } from "@/lib/use-mounted";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 export function ImpactGauges({
@@ -10,6 +11,11 @@ export function ImpactGauges({
   items?: typeof gauges;
 }) {
   const reducedMotion = usePrefersReducedMotion();
+  const mounted = useMounted();
+
+  if (!mounted) {
+    return <div className="min-h-64" aria-hidden />;
+  }
 
   return (
     <div className="grid gap-10 sm:grid-cols-2">

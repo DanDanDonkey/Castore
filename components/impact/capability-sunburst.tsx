@@ -13,6 +13,7 @@ import {
 import { buildArcs } from "@/components/charts/sunburst";
 import type { SunburstNode } from "@/components/charts/sunburst-data";
 import { capabilityTree } from "@/content/charts";
+import { useMounted } from "@/lib/use-mounted";
 
 function CapabilityBreadcrumbTrail() {
   const { items, zoomTo } = useSunburstBreadcrumbItems();
@@ -44,8 +45,13 @@ function CapabilityBreadcrumbTrail() {
 }
 
 export function CapabilitySunburst() {
+  const mounted = useMounted();
   const data = capabilityTree as unknown as SunburstNode;
   const { arcs } = useMemo(() => buildArcs(data), [data]);
+
+  if (!mounted) {
+    return <div className="mx-auto min-h-[320px] w-full max-w-[520px]" aria-hidden />;
+  }
 
   return (
     <SunburstChart data={data} size={520} className="mx-auto w-full max-w-[520px]">
