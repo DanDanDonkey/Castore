@@ -23,6 +23,7 @@ export function EngagementsBarChart({
       xDataKey="cycle"
       aspectRatio="16 / 9"
       className="min-h-56"
+      barWidth={56}
       animationDuration={reducedMotion ? 0 : 1100}
     >
       <Bar

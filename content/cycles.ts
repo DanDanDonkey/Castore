@@ -60,7 +60,17 @@ export function cycleStateLabel(state: CycleState, cycle: Cycle): string {
     return `Applications open: ${cycle.label}`;
   }
   if (state === "opening-soon") {
-    return `Applications open ${cycle.applicationsOpen}`;
+    return `Applications opening ${formatBritishDate(cycle.applicationsOpen)}`;
   }
   return `Applications closed: ${cycle.label}`;
+}
+
+function formatBritishDate(isoDate: string): string {
+  const date = new Date(`${isoDate}T00:00:00.000Z`);
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
 }

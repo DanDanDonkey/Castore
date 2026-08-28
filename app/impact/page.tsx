@@ -112,8 +112,9 @@ export default function ImpactPage() {
       <section className="mt-20">
         <h2 className="text-lg text-ink">Hours this cycle</h2>
         <p className="mt-3 max-w-2xl text-sm text-grey-600">
-          {consultingHours.note} Displayed with Bklit as an area chart so later
-          cycles can be appended without changing the page.
+          {consultingHours.note} A bar is shown while only one cycle is sourced.
+          When more cycles are added to content/charts.ts, this becomes an area
+          chart.
         </p>
         <div className="mt-8">
           <HoursAreaChart />
