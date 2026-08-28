@@ -1,0 +1,255 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Castore tokens: Impact Report system, June 2026. */
+@theme {
+  --color-ink: #000342;
+  --color-ink-2: #000f2e;
+  --color-ink-3: #00011b;
+  --color-paper: #ffffff;
+  --color-electric: #2027ff;
+  --color-electric-2: #0007b0;
+  --color-cyan: #01abf4;
+  --color-peri-500: #8f8ffe;
+  --color-peri-400: #acb4f3;
+  --color-peri-200: #d3d5ff;
+  --color-peri-100: #d2d2fe;
+  --color-grey-100: #f2f2f2;
+  --color-grey-200: #e6e6e8;
+  --color-grey-400: #cacacd;
+  --color-grey-600: #595959;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-instrument-serif), ui-serif, georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.5rem;
+  --text-3xl: 4rem;
+  --text-4xl: 6rem;
+  --text-xs--line-height: 1.4;
+  --text-sm--line-height: 1.45;
+  --text-base--line-height: 1.55;
+  --text-lg--line-height: 1.4;
+  --text-xl--line-height: 1.25;
+  --text-2xl--line-height: 1.15;
+  --text-3xl--line-height: 1.05;
+  --text-4xl--line-height: 1;
+
+  --ease-castore: cubic-bezier(0.22, 1, 0.36, 1);
+  --tracking-display: -0.02em;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-heading: var(--font-display);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --color-chart-scale-pattern-color: var(--chart-scale-pattern-color);
+  --color-chart-scale-05: var(--chart-scale-05);
+  --color-chart-scale-04: var(--chart-scale-04);
+  --color-chart-scale-03: var(--chart-scale-03);
+  --color-chart-scale-02: var(--chart-scale-02);
+  --color-chart-scale-01: var(--chart-scale-01);
+  --color-chart-label: var(--chart-label);
+  --color-chart-marker-foreground: var(--chart-marker-foreground);
+  --color-chart-marker-border: var(--chart-marker-border);
+  --color-chart-marker-background: var(--chart-marker-background);
+  --color-chart-tooltip-muted: var(--chart-tooltip-muted);
+  --color-chart-tooltip-foreground: var(--chart-tooltip-foreground);
+  --color-chart-tooltip-background: var(--chart-tooltip-background);
+  --chart-brush-border: var(--chart-brush-border);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-crosshair: var(--chart-crosshair);
+  --chart-line-secondary: var(--chart-line-secondary);
+  --chart-line-primary: var(--chart-line-primary);
+  --color-chart-foreground-muted: var(--chart-foreground-muted);
+  --color-chart-foreground: var(--chart-foreground);
+  --color-chart-background: var(--chart-background);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #000342;
+  --card: #ffffff;
+  --card-foreground: #000342;
+  --popover: #ffffff;
+  --popover-foreground: #000342;
+  --primary: #2027ff;
+  --primary-foreground: #ffffff;
+  --secondary: #d2d2fe;
+  --secondary-foreground: #000342;
+  --muted: #f2f2f2;
+  --muted-foreground: #595959;
+  --accent: #d3d5ff;
+  --accent-foreground: #000342;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #e6e6e8;
+  --input: #e6e6e8;
+  --ring: #2027ff;
+  --chart-1: #2027ff;
+  --chart-2: #8f8ffe;
+  --chart-3: #acb4f3;
+  --chart-4: #000342;
+  --chart-5: #0007b0;
+  --radius: 0.625rem;
+  --sidebar: #f2f2f2;
+  --sidebar-foreground: #000342;
+  --sidebar-primary: #2027ff;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #d2d2fe;
+  --sidebar-accent-foreground: #000342;
+  --sidebar-border: #e6e6e8;
+  --sidebar-ring: #2027ff;
+  --chart-background: #ffffff;
+  --chart-foreground: #000342;
+  --chart-foreground-muted: #595959;
+  --chart-line-primary: #2027ff;
+  --chart-line-secondary: #8f8ffe;
+  --chart-crosshair: #0007b0;
+  --chart-grid: #e6e6e8;
+  --chart-brush-border: #e6e6e8;
+  --chart-tooltip-background: #000342;
+  --chart-tooltip-foreground: #ffffff;
+  --chart-tooltip-muted: #acb4f3;
+  --chart-marker-background: #f2f2f2;
+  --chart-marker-border: #cacacd;
+  --chart-marker-foreground: #000342;
+  --chart-label: #595959;
+  --chart-scale-01: #f2f2f2;
+  --chart-scale-02: #d3d5ff;
+  --chart-scale-03: #acb4f3;
+  --chart-scale-04: #8f8ffe;
+  --chart-scale-05: #2027ff;
+  --chart-scale-pattern-color: #d2d2fe;
+}
+
+.dark {
+  --background: #000342;
+  --foreground: #ffffff;
+  --card: #000f2e;
+  --card-foreground: #ffffff;
+  --popover: #000f2e;
+  --popover-foreground: #ffffff;
+  --primary: #8f8ffe;
+  --primary-foreground: #000342;
+  --secondary: #00011b;
+  --secondary-foreground: #ffffff;
+  --muted: #00011b;
+  --muted-foreground: #acb4f3;
+  --accent: #000f2e;
+  --accent-foreground: #ffffff;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: #00011b;
+  --input: #00011b;
+  --ring: #8f8ffe;
+  --chart-1: #8f8ffe;
+  --chart-2: #acb4f3;
+  --chart-3: #d3d5ff;
+  --chart-4: #ffffff;
+  --chart-5: #01abf4;
+  --sidebar: #000f2e;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #8f8ffe;
+  --sidebar-primary-foreground: #000342;
+  --sidebar-accent: #00011b;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #00011b;
+  --sidebar-ring: #8f8ffe;
+  --chart-background: #000342;
+  --chart-foreground: #d3d5ff;
+  --chart-foreground-muted: #acb4f3;
+  --chart-crosshair: #d3d5ff;
+  --chart-grid: #00011b;
+  --chart-brush-border: #00011b;
+  --chart-marker-background: #000f2e;
+  --chart-marker-border: #00011b;
+  --chart-marker-foreground: #ffffff;
+  --chart-label: #acb4f3;
+  --chart-scale-01: #00011b;
+  --chart-scale-02: #000f2e;
+  --chart-scale-03: #2027ff;
+  --chart-scale-04: #8f8ffe;
+  --chart-scale-05: #d3d5ff;
+  --chart-scale-pattern-color: #000342;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply bg-paper text-ink text-base antialiased;
+    line-height: 1.55;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-electric);
+    outline-offset: 3px;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+@utility surface-ink {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+@utility glass {
+  background-color: var(--color-ink);
+}
+
+@utility ease-castore {
+  transition-timing-function: var(--ease-castore);
+}
