@@ -1,6 +1,8 @@
 "use client";
 
+import MorphicNavbar from "@/components/kokonutui/morphic-navbar";
 import GradientButton from "@/components/kokonutui/gradient-button";
+import { primaryNav } from "@/content/nav";
 import {
   Accordion,
   AccordionContent,
@@ -45,6 +47,16 @@ import { Textarea } from "@/components/ui/textarea";
 export function StyleguideInteractive() {
   return (
     <div className="space-y-12">
+      <section>
+        <h2 className="text-lg text-ink">Morphic navbar</h2>
+        <p className="mt-2 text-xs text-grey-600">
+          Kokonut morphic pill. Active tab follows the route.
+        </p>
+        <div className="mt-4">
+          <MorphicNavbar items={primaryNav} />
+        </div>
+      </section>
+
       <section>
         <h2 className="text-lg text-ink">Buttons</h2>
         <div className="mt-4 flex flex-wrap items-center gap-3">

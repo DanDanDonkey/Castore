@@ -1,30 +1,18 @@
 import Link from "next/link";
-
-const nav = [
-  { href: "/impact", label: "Impact" },
-] as const;
+import MorphicNavbar from "@/components/kokonutui/morphic-navbar";
+import { primaryNav } from "@/content/nav";
 
 export function SiteHeader() {
   return (
     <header className="border-b border-grey-200 bg-paper">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-4 sm:px-6">
+      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-4">
         <Link
           href="/"
           className="font-mono text-xs tracking-[0.18em] text-ink uppercase"
         >
           Castore
         </Link>
-        <nav aria-label="Primary" className="flex items-center gap-6">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm text-grey-600 transition-colors hover:text-electric-2"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <MorphicNavbar items={primaryNav} className="w-full sm:w-auto" />
       </div>
     </header>
   );

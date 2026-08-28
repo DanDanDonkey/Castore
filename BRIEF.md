@@ -30,10 +30,15 @@ Next.js 15 App Router, TypeScript, Tailwind v4, shadcn/ui, Motion (via Bklit), B
 ## Routes in this prototype
 
 - `/` placeholder (cycle state + positioning)
-- `/impact` first marketing page
+- `/capabilities` pillars, eight-week structure, and 2025 impact data (Bklit)
+- `/partnerships` named partners
+- `/people` 26/27 committee
+- `/careers` roles and cycle timeline
+- `/about` founding year and price line
 - `/styleguide` noindex visual check
+- `/impact` redirects to `/capabilities`
 
-Later, one PR each: `/work`, `/`, eight-week rail, `/clients`, `/capabilities`, careers, `/people`, `/about`, `/contact`, `/partnerships`, `/apply`, `/work-with-us`.
+Primary nav is the Kokonut morphic navbar.
 
 Redirects to add in the SEO pass:
 

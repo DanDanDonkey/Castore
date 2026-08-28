@@ -245,3 +245,11 @@
   background-color: var(--color-ink);
   color: var(--color-paper);
 }
+
+@utility glass {
+  background-color: var(--color-ink);
+}
+
+@utility ease-castore {
+  transition-timing-function: var(--ease-castore);
+}

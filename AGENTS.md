@@ -17,7 +17,7 @@
 ## Components
 - Reach for shadcn/ui first.
 - Kokonut gradient button: primary CTAs only, max two per page. Default variant is `electric`.
-- Bklit: charts on `/impact` and `/styleguide` only. Not for layout.
+- Bklit: charts on `/capabilities` and `/styleguide` only. Not for layout.
 - Motion is the only animation library. Do not install GSAP or Anime.js.
 - Every animation respects prefers-reduced-motion.
 - React Bits Pro is not licensed for this repo. Prefer the free MIT React Bits library if a hero shader is needed later.

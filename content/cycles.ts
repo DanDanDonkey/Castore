@@ -65,7 +65,7 @@ export function cycleStateLabel(state: CycleState, cycle: Cycle): string {
   return `Applications closed: ${cycle.label}`;
 }
 
-function formatBritishDate(isoDate: string): string {
+export function formatBritishDate(isoDate: string): string {
   const date = new Date(`${isoDate}T00:00:00.000Z`);
   return new Intl.DateTimeFormat("en-GB", {
     day: "numeric",

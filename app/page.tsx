@@ -22,8 +22,8 @@ export default function HomePage() {
         A small commitment fee holds the engagement.
       </p>
       <p>
-        <Link href="/impact" className="text-electric-2 underline-offset-4 hover:underline">
-          Read the 2025 impact report
+        <Link href="/capabilities" className="text-electric-2 underline-offset-4 hover:underline">
+          Capabilities and 2025 impact
         </Link>
       </p>
     </div>
