@@ -38,14 +38,17 @@ function formatStatValue(
 }
 
 function useNumberFlowElementReady(): boolean {
-  const [ready, setReady] = useState(
-    () =>
-      typeof customElements !== "undefined" &&
-      Boolean(customElements.get("number-flow-react"))
-  );
+  // Always start false so SSR and the first client render match. Reading
+  // `customElements` during useState init hydrates NumberFlow on the client
+  // against a static string from the server.
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    if (ready) {
+    if (typeof customElements === "undefined") {
+      return;
+    }
+    if (customElements.get("number-flow-react")) {
+      setReady(true);
       return;
     }
     let cancelled = false;
@@ -57,7 +60,7 @@ function useNumberFlowElementReady(): boolean {
     return () => {
       cancelled = true;
     };
-  }, [ready]);
+  }, []);
 
   return ready;
 }
