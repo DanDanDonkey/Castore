@@ -21,9 +21,18 @@ export default function HomePage() {
         Student consultancy at the London School of Economics. We work pro bono.
         A small commitment fee holds the engagement.
       </p>
-      <p>
-        <Link href="/capabilities" className="text-electric-2 underline-offset-4 hover:underline">
-          Capabilities and 2025 impact
+      <p className="flex flex-wrap gap-x-6 gap-y-2">
+        <Link
+          href="/capabilities"
+          className="text-electric-2 underline-offset-4 hover:underline"
+        >
+          Capabilities
+        </Link>
+        <Link
+          href="/impact"
+          className="text-electric-2 underline-offset-4 hover:underline"
+        >
+          2025 impact figures
         </Link>
       </p>
     </div>

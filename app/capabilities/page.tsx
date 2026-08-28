@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ImpactReportSections } from "@/components/impact/report-sections";
+import Link from "next/link";
+import { CapabilitySunburst } from "@/components/impact/capability-sunburst";
 import { PageIntro } from "@/components/page-intro";
 import { SourceNote } from "@/components/source-note";
 import {
@@ -8,12 +9,12 @@ import {
   weekNumbers,
   weeklyCadence,
 } from "@/content/capabilities";
-import { facts } from "@/content/facts";
+import { capabilityTree } from "@/content/charts";
 
 export const metadata: Metadata = {
   title: "Capabilities",
   description:
-    "Castore works across scaling, international expansion, and capital acquisition. Eight-week engagements, with the 2025 impact figures.",
+    "Castore works across scaling, international expansion, and capital acquisition. Eight-week engagements, with a weekly client session.",
 };
 
 export default function CapabilitiesPage() {
@@ -29,7 +30,13 @@ export default function CapabilitiesPage() {
 
       <section className="mt-16">
         <h2 className="text-lg text-ink">Three pillars</h2>
-        <ul className="mt-8 grid gap-px overflow-hidden rounded-lg border border-grey-200 bg-grey-200 sm:grid-cols-3">
+        <p className="mt-3 max-w-2xl text-sm text-grey-600">
+          {capabilityTree.note}
+        </p>
+        <div className="mt-8">
+          <CapabilitySunburst />
+        </div>
+        <ul className="mt-10 grid gap-px overflow-hidden rounded-lg border border-grey-200 bg-grey-200 sm:grid-cols-3">
           {pillars.map((pillar, index) => (
             <li key={pillar.slug} className="bg-paper px-5 py-8">
               <p className="font-mono text-xs text-electric">
@@ -39,7 +46,7 @@ export default function CapabilitiesPage() {
             </li>
           ))}
         </ul>
-        <SourceNote source={pillars[0].source} />
+        <SourceNote source={capabilityTree.source} />
       </section>
 
       <section className="mt-20">
@@ -67,8 +74,6 @@ export default function CapabilitiesPage() {
         <SourceNote source="Impact Report 2025, p.5" />
       </section>
 
-      <ImpactReportSections />
-
       <section className="surface-ink mt-20 rounded-2xl px-6 py-12 sm:px-10">
         <h2 className="font-display text-2xl">How we price the work</h2>
         <p className="mt-4 max-w-2xl text-peri-200">
@@ -78,22 +83,18 @@ export default function CapabilitiesPage() {
       </section>
 
       <section className="mt-16 border-t border-grey-200 pt-10">
-        <h2 className="text-lg text-ink">The report PDF</h2>
+        <h2 className="text-lg text-ink">The 2025 figures</h2>
         <p className="mt-3 max-w-2xl text-sm text-grey-600">
-          This page does not replace the 2025 Impact Report. Add the export at{" "}
-          <code className="font-mono text-xs">public/impact-report-2025.pdf</code>{" "}
-          and the link below will resolve.
+          Alumni destinations, survey gauges, and how an engagement is staffed
+          live on the impact page, with the report PDF.
         </p>
         <p className="mt-4">
-          <a
-            href="/impact-report-2025.pdf"
+          <Link
+            href="/impact"
             className="text-electric-2 underline-offset-4 hover:underline"
           >
-            Download the 2025 Impact Report
-          </a>
-        </p>
-        <p className="mt-3 font-mono text-xs text-grey-600">
-          Founded {facts.founded.value}. Source: {facts.founded.source}.
+            Read the 2025 impact figures
+          </Link>
         </p>
       </section>
     </div>

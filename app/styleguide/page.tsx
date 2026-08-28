@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { AlumniDestinationsChart } from "@/components/impact/alumni-destinations-chart";
-import { EngagementsBarChart } from "@/components/impact/engagements-bar-chart";
-import { HoursAreaChart } from "@/components/impact/hours-area-chart";
+import { CapabilitySunburst } from "@/components/impact/capability-sunburst";
+import { ImpactGauges } from "@/components/impact/impact-gauges";
+import { RoleCommitmentChart } from "@/components/impact/role-commitment-chart";
 import { StyleguideInteractive } from "@/components/styleguide/interactive";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
@@ -118,13 +119,15 @@ export default function StyleguidePage() {
       <section>
         <h2 className="text-lg text-ink">Bklit · sourced facts</h2>
         <p className="mt-3 text-sm text-grey-600">
-          Charts import from content/charts.ts. Sparse series are honest: one
-          sourced cycle, not a fabricated history.
+          Charts import from content/charts.ts. No interpolated time series.
+          The cumulative engagements area chart stays unpublished until every
+          cycle is sourced.
         </p>
         <div className="mt-10 space-y-16">
           <AlumniDestinationsChart />
-          <EngagementsBarChart />
-          <HoursAreaChart />
+          <ImpactGauges />
+          <RoleCommitmentChart />
+          <CapabilitySunburst />
         </div>
       </section>
     </div>

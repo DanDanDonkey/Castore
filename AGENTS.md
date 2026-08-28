@@ -12,12 +12,14 @@
 - Never write a number into a component. Import from `content/facts.ts`.
 - Never add to `facts.ts` without a `source` field.
 - Chart series live in `content/charts.ts` and must be sourced. Do not invent prior years.
+- Cumulative engagements live in `content/charts/engagements.ts`. Do not render the area chart, and do not interpolate, until every cycle is filled and the last cumulative reconciles to the published 70+.
+- Do not add acceptance rate, applicant volume, cohort size, or hours per engagement until `content/impact-inventory.md` §2.4 is empty.
 - If a needed number is absent, stop and ask. Do not estimate.
 
 ## Components
 - Reach for shadcn/ui first.
 - Kokonut gradient button: primary CTAs only, max two per page. Default variant is `electric`.
-- Bklit: charts on `/capabilities` and `/styleguide` only. Not for layout.
+- Bklit: charts on `/impact`, `/capabilities` (sunburst), and `/styleguide` only. Not for layout.
 - Motion is the only animation library. Do not install GSAP or Anime.js.
 - Every animation respects prefers-reduced-motion.
 - React Bits Pro is not licensed for this repo. Prefer the free MIT React Bits library if a hero shader is needed later.

@@ -23,7 +23,16 @@ export const engagementPhases = [
   { title: "Final presentation and handover" },
 ] as const;
 
-export const weekNumbers = ["01", "02", "03", "04", "05", "06", "07", "08"] as const;
+export const weekNumbers = [
+  "01",
+  "02",
+  "03",
+  "04",
+  "05",
+  "06",
+  "07",
+  "08",
+] as const;
 
 export const weeklyCadence = {
   claim:
